@@ -2,6 +2,8 @@
 
 *Forty thousand people live on her back. She has never landed.*
 
+**[Fly around her in your browser](https://rocky9955.github.io/leviathan/)**
+
 ![A colossal whale swimming over a sunset cloud sea with a glowing city on its back](docs/hero.jpg)
 
 An interactive three.js scene of a sky-whale carrying a tiny city through the clouds. Everything is generated in code: no 3D models, no textures, no audio files.
