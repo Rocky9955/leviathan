@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leviathan</title>
+<meta name="claude:search" content="An interactive 3D scene of a giant sky whale swimming through a sea of clouds at dusk with a tiny glowing city on its back. Drag to orbit, scroll to zoom, click or press space to make the whale sing, and slide from dusk to night. Built in three.js with procedural geometry, shaders and synthesised sound.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a1440;color:#ffe9d2;font:500 18px/1.4 "Cormorant Garamond",Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#title{position:fixed;left:clamp(20px,4vw,56px);top:clamp(18px,4vh,44px);pointer-events:none;text-shadow:0 2px 24px #1a1440aa;transition:opacity 1.2s}
+h1{margin:0;font-weight:400;font-size:clamp(38px,6vw,76px);line-height:.95;letter-spacing:-.01em}
+#title p{margin:.4em 0 0;font-style:italic;font-size:clamp(17px,1.6vw,22px);max-width:26em;text-wrap:balance}
+#bar{position:fixed;left:50%;bottom:clamp(14px,3.5vh,34px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;background:#150f35a6;backdrop-filter:blur(10px);transition:opacity .6s;width:max-content;max-width:calc(100vw - 20px)}
+button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+button:hover{background:#ffffff1c}
+#sing{background:#ffb98f;color:#23153f}
+#sing:hover{background:#ffd0ae}
+:focus-visible{outline:2px solid #5ff2ff;outline-offset:2px}
+label{white-space:nowrap;display:flex;align-items:center;gap:10px;padding:0 10px}
+input{width:clamp(70px,14vw,150px);height:44px;accent-color:#ffb98f}
+body.clean #title,body.clean #bar{opacity:0;pointer-events:none}
+#err{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px}
+@media(max-width:620px){#bar{gap:2px;padding:5px;font-size:17px}button{padding:0 12px}label{padding:0 6px;flex:0 1 auto;min-width:0}label span{display:none}input{width:64px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="A giant whale carrying a glowing city through the clouds"></canvas>
+<div id="title"><h1>Leviathan</h1><p>Forty thousand people live on her back. She has never landed.</p></div>
+<div id="bar">
+  <button id="sing">Make her sing</button>
+  <label><span>Dusk to night</span><input id="night" type="range" min="0" max="1" step="0.01" value="0.3" aria-label="Dusk to night"></label>
+  <button id="mute">Play sound</button>
+  <button id="hide">Hide</button>
+</div>
+<div id="err">This scene needs WebGL 2, which this browser has turned off.</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
